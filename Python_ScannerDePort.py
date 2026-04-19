@@ -18,12 +18,6 @@ def scPort(port , ip):
 
 
 def main():
-    services = {
-    80: "HTTP",
-    443: "HTTPS",
-    22: "SSH",
-    8000: "HTTP DEV"
-} 
 
     count = 0
     cible = input("Entrez une IP ou un domaine :")
@@ -66,7 +60,10 @@ def main():
 
     for port in results:
         if port is not None:
-          serv = services.get(port, "inconnu")
+          try:
+              serv = socket.getservbyport(port)
+          except OSError:
+              serv = "inconnu"
           print("Port", port, "Ouvert -", serv)
           count += 1
 
